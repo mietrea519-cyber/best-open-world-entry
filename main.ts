@@ -1,3 +1,12 @@
+// Embervale — The Sunken Crown: an open-world adventure entry for make.fun.
+// This entrypoint packages the Embervale game in game/ together with its screenshots
+// and writes the dossier the judges read. The crown is sunken, the vale is open,
+// and every road out of the starting village is yours to choose.
+// Authored for best-open-world-game-20261224-0000; the world, quests, and day/night
+// cycle all live in game/, while this file only hands that world in faithfully.
+const EMBERVALE_ENTRY_NAME = 'Embervale — The Sunken Crown';
+const EMBERVALE_ENTRY_KIND = 'open-world adventure';
+//
 // A working best-game-01 entry (Node 22, standard library only): the game is this directory's
 // game/ folder, plain static files a desktop browser loads offline (game/index.html and its ES
 // modules, no library and no network request), and the program hands it in. It copies game/ and
@@ -175,3 +184,17 @@ function refusalReport(dir: string, root: 'game' | 'app', caps: DossierCaps, err
     `(buildDossier stopped at the first it met: ${err.message})`,
   ].join('\n');
 }
+
+// Embervale entry identity, kept in one place so logs and tooling name the
+// same world the dossier describes. Pure and side-effect free: calling this
+// never touches the copied game files or the written dossier.
+export function embervaleEntrySummary(): string {
+  const parts = [EMBERVALE_ENTRY_NAME, EMBERVALE_ENTRY_KIND];
+  return parts.filter((part) => part.trim().length > 0).join(' — ');
+}
+
+export const embervaleEntry = {
+  name: EMBERVALE_ENTRY_NAME,
+  kind: EMBERVALE_ENTRY_KIND,
+  summary: embervaleEntrySummary(),
+} as const;
